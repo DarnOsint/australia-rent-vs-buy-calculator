@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Australian Rent vs Buy Calculator. Compare the true cost of renting versus buying property in Australia with stamp duty, mortgage repayments, investment returns, and year-by-year net wealth analysis.">
+    <meta name="keywords" content="rent vs buy calculator, Australia property calculator, stamp duty, mortgage comparison, housing affordability, first home buyer, property investment, rent or buy">
+    <meta name="author" content="DarnOsint">
+    <title>Australian Rent vs Buy Calculator 2025 | Free Property Decision Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Australian Rent vs Buy Calculator</h1>
+            <p class="subtitle">Compare the true cost of renting versus buying property in Australia</p>
+        </header>
+
+        <main>
+            <form id="calculator-form">
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h2>Property &amp; Mortgage</h2>
+                        <div class="form-group">
+                            <label for="propertyPrice">Property Price ($)</label>
+                            <input type="number" id="propertyPrice" value="750000" min="0" step="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositAmount">Deposit Amount ($)</label>
+                            <input type="number" id="depositAmount" value="150000" min="0" step="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mortgageRate">Mortgage Interest Rate (% p.a.)</label>
+                            <input type="number" id="mortgageRate" value="6.0" min="0" max="20" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loanTerm">Loan Term (years)</label>
+                            <input type="number" id="loanTerm" value="30" min="1" max="40" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Rental Details</h2>
+                        <div class="form-group">
+                            <label for="weeklyRent">Weekly Rent ($)</label>
+                            <input type="number" id="weeklyRent" value="600" min="0" step="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rentIncrease">Annual Rent Increase (%)</label>
+                            <input type="number" id="rentIncrease" value="3.0" min="0" max="20" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Growth &amp; Returns</h2>
+                        <div class="form-group">
+                            <label for="propertyGrowth">Annual Property Growth Rate (%)</label>
+                            <input type="number" id="propertyGrowth" value="4.0" min="-10" max="20" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="investmentReturn">Investment Return Rate (% p.a.)</label>
+                            <input type="number" id="investmentReturn" value="7.0" min="0" max="30" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Time Horizon</h2>
+                        <div class="form-group">
+                            <label for="timeHorizon">Time Horizon (years)</label>
+                            <input type="number" id="timeHorizon" value="10" min="1" max="40" step="1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-calculate">Calculate</button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <h2>Results</h2>
+
+                <div class="summary-grid">
+                    <div class="summary-card buying">
+                        <h3>Buying</h3>
+                        <div class="summary-item">
+                            <span>Total Cost of Buying</span>
+                            <span id="buyingTotalCost" class="value"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Property Value</span>
+                            <span id="propertyValue" class="value"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Remaining Mortgage</span>
+                            <span id="remainingMortgage" class="value"></span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span>Net Wealth (Buying)</span>
+                            <span id="buyingNetWealth" class="value"></span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card renting">
+                        <h3>Renting</h3>
+                        <div class="summary-item">
+                            <span>Total Cost of Renting</span>
+                            <span id="rentingTotalCost" class="value"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Investment Portfolio</span>
+                            <span id="investmentPortfolio" class="value"></span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span>Net Wealth (Renting)</span>
+                            <span id="rentingNetWealth" class="value"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="verdict-card" id="verdictCard">
+                    <h3>Recommendation</h3>
+                    <p id="verdictText"></p>
+                    <p id="breakEvenText"></p>
+                </div>
+
+                <h2>Year-by-Year Comparison</h2>
+                <div class="table-wrapper">
+                    <table id="comparisonTable">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Property Value</th>
+                                <th>Mortgage Balance</th>
+                                <th>Buyer Net Wealth</th>
+                                <th>Annual Rent</th>
+                                <th>Renter Portfolio</th>
+                                <th>Renter Net Wealth</th>
+                                <th>Difference</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparisonBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 DarnOsint. MIT License. All calculations are estimates only.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
